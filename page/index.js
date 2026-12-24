@@ -32,6 +32,7 @@ Page(
       language: "en",
       rows: [],
       stats: null,
+      source: null, // the race and bib the stats are of, as the side service names it
       widgets: [],
       timer: null,
       destroyed: false,
@@ -105,8 +106,10 @@ Page(
           const payload = data || {};
           // Keep the last good stats when this reply carries none, so a dropped
           // request in the woods does not wipe the standings; they update on the
-          // next successful tick.
-          this.state.stats = keepLatestStats(this.state.stats, payload.stats);
+          // next successful tick. Another race or bib starts from "--".
+          const sameSource = payload.source === this.state.source;
+          this.state.stats = keepLatestStats(this.state.stats, payload.stats, sameSource);
+          this.state.source = payload.source;
           // The row configuration is local (from settings), safe to apply even when
           // the fetch failed; keep the last rows if a reply somehow omits them.
           if (Array.isArray(payload.rows)) {

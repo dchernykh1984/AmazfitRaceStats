@@ -89,6 +89,12 @@ describe("keepLatestStats", () => {
     expect(keepLatestStats(previous, "oops")).toBe(previous);
   });
 
+  it("starts from nothing once another race or bib is chosen", () => {
+    const previous = { place_abs: "3" };
+    expect(keepLatestStats(previous, null, false)).toBe(null);
+    expect(keepLatestStats(previous, { place_abs: "1" }, false)).toEqual({ place_abs: "1" });
+  });
+
   it("stays empty until the first successful fetch", () => {
     expect(keepLatestStats(null, null)).toBe(null);
     expect(keepLatestStats(null, {})).toBe(null);

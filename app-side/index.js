@@ -28,7 +28,8 @@ function readConfig() {
   };
 }
 
-// Fetch the rider's stats and reply with them and the row configuration. The
+// Fetch the rider's stats and reply with them, the row configuration and the
+// source: the address asked, which tells one race and bib from another. The
 // device stays dumb: it renders exactly what it is given. Any failure (no phone
 // network, a 404 before the race has data, malformed JSON) replies with null
 // stats so the device shows the "--" placeholder rather than breaking.
@@ -36,7 +37,7 @@ async function fetchStats(res) {
   const config = readConfig();
   const url = buildRequestUrl(config.siteUrl, config.competitionId, config.bib);
   if (!url) {
-    res(null, { stats: null, rows: config.rows });
+    res(null, { stats: null, rows: config.rows, source: url });
     return;
   }
 
@@ -44,9 +45,9 @@ async function fetchStats(res) {
     const response = await fetch({ url, method: "GET" });
     const body = typeof response.body === "string" ? JSON.parse(response.body) : response.body;
     const stats = body && body.stats ? pickKnownStats(body.stats) : null;
-    res(null, { stats, rows: config.rows });
+    res(null, { stats, rows: config.rows, source: url });
   } catch {
-    res(null, { stats: null, rows: config.rows });
+    res(null, { stats: null, rows: config.rows, source: url });
   }
 }
 
