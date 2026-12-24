@@ -18,8 +18,9 @@ description: Review a branch or PR for correctness and cleanup, then land the fi
   insert or a reorder silently changes what every installed watch shows - only appending
   is safe. Unknown server keys must stay ignored rather than throwing.
 - **Failure is a display state.** No network, a 404 before the race has data, malformed
-  JSON: each replies with null stats so the watch keeps its last standings and shows
-  `--`. A change that lets a fetch failure throw or blank the screen is a bug.
+  JSON: each replies with null stats so the watch keeps its last standings of the same
+  race, bib and site and shows `--` for the rest. A change that lets a fetch failure
+  throw or blank the standings of the race being ridden is a bug.
 - **Logic in the wrong file.** Anything worth testing belongs in `lib/`; `page/`,
   `app-side/` and `setting/` cannot be unit tested and should stay thin.
 - **Coverage.** New behaviour in `lib/` without a test in `test/` is incomplete, and a
