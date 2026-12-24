@@ -38,8 +38,9 @@ The rule of thumb: if you want to test it, it does not belong in `page/`, `app-s
 ## Failure is a display state, never an exception
 
 No phone network, a 404 before the race has data, malformed JSON - all of them reply with
-`null` stats, and the device keeps the last standings it had and shows `--` for what it
-never had. Never let a fetch failure blank the screen or throw.
+`null` stats, and the device keeps the last standings it had for the same race, bib and site
+and shows `--` for what it never had, and for another race's. Never let a fetch failure throw
+or blank the standings of the race being ridden.
 
 ## Adding a metric
 
