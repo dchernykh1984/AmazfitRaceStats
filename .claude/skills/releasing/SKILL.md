@@ -51,4 +51,5 @@ release created with the default `GITHUB_TOKEN` does not trigger release-trigger
 workflows, which is why `release-please.yml` calls the build workflow directly.
 
 Uploading the `.zab` to the Zepp App Store - listing, screenshots, release notes - is
-manual: Zepp has no public publish API. Do not promise an automated store publish.
+manual: Zepp has no public publish API. Do not promise an automated store publish. How to
+walk the maintainer through it and write the texts is in the `store-submission` skill.
