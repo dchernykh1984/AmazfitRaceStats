@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.1](https://github.com/dchernykh1984/AmazfitRaceStats/compare/amazfit-race-stats-v0.3.0...amazfit-race-stats-v0.3.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* **stats:** start from -- when another race or bib is chosen instead of showing the last one's standings ([6d3730d](https://github.com/dchernykh1984/AmazfitRaceStats/commit/6d3730d50edf0d6286f310a6759d15d9bfd86d2a))
+
 ## [0.3.0](https://github.com/dchernykh1984/AmazfitRaceStats/compare/amazfit-race-stats-v0.2.2...amazfit-race-stats-v0.3.0) (2026-10-15)
 
 
