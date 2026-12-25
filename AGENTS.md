@@ -61,6 +61,7 @@ nothing in them can be unit tested.
 - `shipping-a-change` - branch, commit, open the PR, watch CI to green.
 - `review-cycle` - review a branch or PR and land the fixes.
 - `releasing` - release-please, the two version numbers, the .zab store bundle.
+- `store-submission` - instructions for publishing in the Zepp store, and the store texts.
 - `zepp-os-app` - where a change belongs, adding a metric, a locale or a screen shape.
 - `on-device-preview` - running the app on the simulator or a watch, and its traps.
 - `race-stats-contract` - the server contract shared with GarminRaceStats.
